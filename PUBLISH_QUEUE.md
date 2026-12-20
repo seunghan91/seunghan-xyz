@@ -41,3 +41,4 @@
 | 2026-10-09 | iphone-18-pro-us-direct-purchase-apple-exchange-rate.md | 아이폰 18 프로 미국 직구 계산 — 애플 환율 1,509원, 네이버 적립까지 비교 (예약·쇼츠 OO-8anxypcw 10-08 18시 공개 뒤) |
 | 2026-10-10 | omarchy-windows-pc-ai-agent-os-no-mac-needed.md | 클로드 코드·Codex 윈도우 설치 — 맥북 없이 AI 에이전트 OS(Omarchy)로 (예약·오늘 이미 1편 게시) |
 | 2026-12-14 | jcode-rust-agent-harness-astra-coordinator-gemini-workers.md | jcode 실험기 — Rust 코딩 에이전트에 GPT-6.3 조정자와 Gemini 작업자 (즉시 게시) |
+| 2026-12-20 | webmcp-invisible-unicode-tool-metadata-reject-not-strip.md | WebMCP 도구 설명 속 보이지 않는 글자 — 지우지 말고 거부하자 (즉시 게시) |
