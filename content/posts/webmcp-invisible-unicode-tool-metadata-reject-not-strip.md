@@ -16,24 +16,29 @@ description: "WebMCP 도구 설명에 숨은 Unicode 태그 문자를 필터가 
 
 ## WebMCP 와 도구 메타데이터
 
-WebMCP 는 웹페이지가 브라우저 안 AI 에이전트에게 「이 페이지에서 쓸 수 있는 도구」를 알려 주는 표준안이다. W3C Web Machine Learning 커뮤니티 그룹에서 다루고 있고, 페이지 스크립트가 이렇게 도구를 등록한다.
+WebMCP 는 웹페이지가 브라우저 안 AI 에이전트에게 「이 페이지에서 쓸 수 있는 도구」를 알려 주는 표준안이다. W3C Web Machine Learning 커뮤니티 그룹에서 다루고 있고, 2026-12-14 이후 초안 기준으로 페이지 스크립트가 이렇게 도구를 등록한다.
 
 ```javascript
-navigator.modelContext.registerTool({
+window.toolManager.registerTool({
   name: "add_to_cart",
-  title: "장바구니에 담기",
-  description: "상품 ID 와 수량을 받아 장바구니에 담는다.",
-  inputSchema: {
-    type: "object",
-    properties: {
-      productId: { type: "string" },
-      quantity: { type: "integer", enum: [1, 2, 3] }
+  naturalLanguageProperties: {
+    title: "장바구니에 담기",
+    description: "상품 ID 와 수량을 받아 장바구니에 담는다.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        productId: { type: "string" },
+        quantity: { type: "integer", enum: [1, 2, 3] }
+      },
+      required: ["productId"]
     },
-    required: ["productId"]
+    outputSchema: { type: "object" }
   },
   execute: async ({ productId, quantity }) => { /* ... */ }
 });
 ```
+
+Chrome 오리진 트라이얼에 실제로 들어가 있는 것은 그 전 모양이다. 이 모양에서는 `document.modelContext.registerTool()` 에 `title`·`description`·`inputSchema` 를 바로 넘긴다. 더 옛날 글에 나오는 `navigator.modelContext` 는 Chrome 152 에서 빠졌다. API 모양은 계속 바뀌고 있지만, 모델이 읽는 글이 들어가는 칸은 그대로다.
 
 여기서 `title`, `description`, `inputSchema` 의 글은 거의 그대로 모델의 컨텍스트에 들어간다. 모델은 이 설명을 읽고 어떤 도구를 언제 부를지 정한다. 그러니 도구 설명은 사실상 **페이지가 모델에게 직접 쓰는 프롬프트**다.
 
